@@ -6,6 +6,7 @@
 - [[3 · Driving an Agent|Driving-an-Agent]]
 - [[4 · Gotchas|Gotchas]]
 - [[5 · Verification Checklist|Verification-Checklist]]
+- [[6 · Theme Studio|Theme-Studio]]
 
 ---
-[Repo](https://github.com/BrianJr03/command-panel) · [GUIDELINE.md](https://github.com/BrianJr03/command-panel/blob/main/GUIDELINE.md)
+[Repo](https://github.com/BrianJr03/command-panel) · [README](https://github.com/BrianJr03/command-panel#readme)

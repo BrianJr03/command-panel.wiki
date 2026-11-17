@@ -11,3 +11,4 @@ Command Panel ships a **Look** system that re-skins the whole overlay — cards,
 3. **[[Driving an Agent|Driving-an-Agent]]** — the prompt and the screenshot workflow.
 4. **[[Gotchas|Gotchas]]** — where themes break: palettes, fonts, layout, and licensing.
 5. **[[Verification Checklist|Verification-Checklist]]** — what to check before opening a PR.
+6. **[[Theme Studio|Theme-Studio]]** — the in-app look builder, how user looks are stored, and what to keep in sync when you change the Look system.
