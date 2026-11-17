@@ -11,7 +11,3 @@ Command Panel ships a **Look** system that re-skins the whole overlay — cards,
 3. **[[Driving an Agent|Driving-an-Agent]]** — the prompt and the screenshot workflow.
 4. **[[Gotchas|Gotchas]]** — where themes break: palettes, fonts, layout, and licensing.
 5. **[[Verification Checklist|Verification-Checklist]]** — what to check before opening a PR.
-
----
-
-*This wiki is generated from [`GUIDELINE.md`](https://github.com/BrianJr03/command-panel/blob/main/GUIDELINE.md) in the repository — edit that file and regenerate, or edit the wiki pages directly.*
