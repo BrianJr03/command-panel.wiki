@@ -37,7 +37,7 @@ Good to know:
 
 ## Replay Buffer
 
-Replay Buffer keeps the last few seconds of gameplay in memory so you can save a clip at any time. That memory is set aside the moment it turns on, and it stays in use the whole time Replay Buffer is on, even with the panel closed.
+Replay Buffer keeps the last few seconds of gameplay in memory so you can save a clip at any time. On v0.16.0 that memory is set aside the moment it turns on (v0.16.1 only uses what the clip needs, see below), and it stays in use the whole time Replay Buffer is on, even with the panel closed.
 
 How much depends on three settings: what it records (Top, Bottom or Both screens), Quality, and how many seconds it keeps. With sound on:
 
@@ -57,7 +57,7 @@ Recording also adds about 4 MB to the root helper and a little graphics memory f
 
 Good to know:
 - **The default (Top screen, Balanced, 30 seconds) uses about 25 MB.** We measured it on the device and it matched the table.
-- **Saving a clip briefly needs about as much again** while the clip is written out. A fix to remove that is planned.
+- **Saving a clip briefly needs about as much again** while the clip is written out. Fixed in v0.16.1 (see below).
 - **Turning Replay Buffer off frees all of it** within a few seconds.
 
 ## Keeping memory low
@@ -67,17 +67,17 @@ Good to know:
 3. **Prefer a gradient background to a GIF** if you want something moving.
 4. **Close the panel when you're done.** It gives back its 25 MB.
 
-## Coming in the next release
+## New in v0.16.1
 
-Three fixes from this round of measurements are done and ship in the next release:
+Three fixes from this round of measurements shipped in v0.16.1:
 
 - **Replay Buffer only uses the memory its clip needs.** It no longer sets its whole buffer aside up front. Memory now follows the video it actually keeps, so a quiet screen uses very little, and the sizes in the table above become the most it can ever use, not what it always uses.
 - **Saving a clip doesn't need a second copy.** The clip is written straight from the buffer.
 - **The still background image is given back** a minute after you close the panel, or right away when Android needs memory. Reopening within that minute is still instant; after it, the image loads again in well under a tenth of a second.
 
-Measured side by side on the same Thor (debug builds of v0.16.0 and the next release, same steps, top screen mostly still):
+Measured side by side on the same Thor (debug builds of v0.16.0 and v0.16.1, same steps, top screen mostly still):
 
-| | v0.16.0 | Next release |
+| | v0.16.0 | v0.16.1 |
 |---|---|---|
 | Replay Buffer at default settings, after 3 minutes | 25 MB set aside | about 1 MB |
 | Replay Buffer on High (30 s), after 3 minutes | 49 MB set aside | 16 MB |
@@ -85,7 +85,9 @@ Measured side by side on the same Thor (debug builds of v0.16.0 and the next rel
 | Still image, a minute after closing the panel | 5 MB kept | 0 |
 | Idle, and with the panel open | same | same |
 
-With a busy game on screen the next release uses more than these quiet-screen numbers, roughly the size of the clip it keeps, and at most about the size in the table above. v0.16.0 climbs to the full size in the table the longer Replay Buffer runs.
+With a busy game on screen v0.16.1 uses more than these quiet-screen numbers, roughly the size of the clip it keeps, and at most about the size in the table above. v0.16.0 climbs to the full size in the table the longer Replay Buffer runs.
+
+To see what it uses on your Thor, open **Performance** at the bottom of the Replay Buffer section. It shows the buffer memory right now, plus your last clip's size, length and save time and the average over recent clips.
 
 Still being looked at:
 - **A smaller cache for Replay Studio's thumbnails.**
@@ -96,4 +98,4 @@ Still being looked at:
 - Release build: `dumpsys meminfo` while switching the panel and Replay Buffer with adb, in every combination, after letting each state settle (and letting the Replay Buffer fill).
 - Backgrounds: measured on a debug build, comparing each background with no background, the panel open and closed. A debug build uses more memory overall, but what each background adds is the same as on a release build.
 - Replay Buffer table: calculated from the app's sizing rule (bitrate times seconds kept, plus 2 seconds and 25% headroom, limited to 160 MB). The default setting was checked on the device.
-- Next release comparison: debug builds of v0.16.0 and of the next release, installed one after the other on the same Thor and put through the same scripted steps, with only Command Panel's service running. "Set aside" is the Java memory reserved for the buffer, over the idle level.
+- v0.16.1 comparison: debug builds of v0.16.0 and of v0.16.1, installed one after the other on the same Thor and put through the same scripted steps, with only Command Panel's service running. "Set aside" is the Java memory reserved for the buffer, over the idle level.
