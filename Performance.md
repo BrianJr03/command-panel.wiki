@@ -67,19 +67,33 @@ Good to know:
 3. **Prefer a gradient background to a GIF** if you want something moving.
 4. **Close the panel when you're done.** It gives back its 25 MB.
 
-## What we're improving
+## Coming in the next release
 
-These came out of this round of measurements:
-- **Replay Buffer only uses the memory its clip needs.** Today it can end up holding its whole buffer even when the video needs much less. This is the biggest saving.
-- **Saving a clip without a second copy in memory.**
-- **Giving memory back when Android asks for it**, including the cached background image.
+Three fixes from this round of measurements are done and ship in the next release:
+
+- **Replay Buffer only uses the memory its clip needs.** It no longer sets its whole buffer aside up front. Memory now follows the video it actually keeps, so a quiet screen uses very little, and the sizes in the table above become the most it can ever use, not what it always uses.
+- **Saving a clip doesn't need a second copy.** The clip is written straight from the buffer.
+- **The still background image is given back** a minute after you close the panel, or right away when Android needs memory. Reopening within that minute is still instant; after it, the image loads again in well under a tenth of a second.
+
+Measured side by side on the same Thor (debug builds of v0.16.0 and the next release, same steps, top screen mostly still):
+
+| | v0.16.0 | Next release |
+|---|---|---|
+| Replay Buffer at default settings, after 3 minutes | 25 MB set aside | about 1 MB |
+| Replay Buffer on High (30 s), after 3 minutes | 49 MB set aside | 16 MB |
+| Extra memory while saving an 8.5 MB clip | +8 MB | 0 |
+| Still image, a minute after closing the panel | 5 MB kept | 0 |
+| Idle, and with the panel open | same | same |
+
+With a busy game on screen the next release uses more than these quiet-screen numbers, roughly the size of the clip it keeps, and at most about the size in the table above. v0.16.0 climbs to the full size in the table the longer Replay Buffer runs.
+
+Still being looked at:
 - **A smaller cache for Replay Studio's thumbnails.**
-- **Finding out why the app holds some extra native memory while idle.**
-
-This page will be updated with new numbers once those land.
+- **Why the app holds some extra native memory while idle**, and whether other images the panel drew stay in graphics memory after it closes.
 
 ## How these numbers were measured
 
 - Release build: `dumpsys meminfo` while switching the panel and Replay Buffer with adb, in every combination, after letting each state settle (and letting the Replay Buffer fill).
 - Backgrounds: measured on a debug build, comparing each background with no background, the panel open and closed. A debug build uses more memory overall, but what each background adds is the same as on a release build.
 - Replay Buffer table: calculated from the app's sizing rule (bitrate times seconds kept, plus 2 seconds and 25% headroom, limited to 160 MB). The default setting was checked on the device.
+- Next release comparison: debug builds of v0.16.0 and of the next release, installed one after the other on the same Thor and put through the same scripted steps, with only Command Panel's service running. "Set aside" is the Java memory reserved for the buffer, over the idle level.
