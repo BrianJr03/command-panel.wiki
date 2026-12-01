@@ -8,5 +8,9 @@
 - [[5 · Verification Checklist|Verification-Checklist]]
 - [[6 · Theme Studio|Theme-Studio]]
 
+**Performance**
+
+- [[Memory use by feature|Performance]]
+
 ---
 [Repo](https://github.com/BrianJr03/command-panel) · [README](https://github.com/BrianJr03/command-panel#readme)

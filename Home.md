@@ -12,3 +12,7 @@ Command Panel ships a **Look** system that re-skins the whole overlay — cards,
 4. **[[Gotchas|Gotchas]]** — where themes break: palettes, fonts, layout, and licensing.
 5. **[[Verification Checklist|Verification-Checklist]]** — what to check before opening a PR.
 6. **[[Theme Studio|Theme-Studio]]** — the in-app look builder, how user looks are stored, and what to keep in sync when you change the Look system.
+
+## Performance
+
+**[[Performance and memory|Performance]]**: how much RAM Command Panel uses on the Thor, what each feature adds (Replay Buffer, backgrounds, the panel), and how to keep it low.
